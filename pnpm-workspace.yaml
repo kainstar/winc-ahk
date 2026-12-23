@@ -1,0 +1,8 @@
+minimumReleaseAgeExclude:
+  - '@niox1337/winc-wp-win32-arm64@0.1.3'
+  - '@niox1337/winc-wp-win32-x64@0.1.3'
+  - winc-wp-darwin-arm64@0.1.3
+  - winc-wp-darwin-x64@0.1.3
+  - winc-wp-linux-arm64@0.1.3
+  - winc-wp-linux-x64@0.1.3
+  - winc-wp@0.1.3
