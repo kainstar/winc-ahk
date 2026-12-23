@@ -1,0 +1,84 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "license": "MIT",
+  "id": "kainstar.ahk-lsp",
+  "name": "%plugin.name%",
+  "version": "0.1.0",
+  "winc": ">=0.3.1030",
+  "description": "%plugin.description%",
+  "platforms": [
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "permissions": [
+    {
+      "kind": "process",
+      "command": "node"
+    }
+  ],
+  "requires": [
+    {
+      "program": "node",
+      "message": "%requires.node%",
+      "url": "https://nodejs.org/"
+    },
+    {
+      "program": "${setting:serverPath}",
+      "message": "%requires.server%",
+      "url": "https://github.com/thqby/vscode-autohotkey2-lsp"
+    }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "serverPath",
+        "title": "%setting.serverPath.title%",
+        "description": "%setting.serverPath.description%",
+        "type": "choice",
+        "discover": {
+          "auto": {
+            "windows": "~/AppData/Roaming/winc/plugins/kainstar.ahk-lsp/lsp/server/dist/server.js",
+            "macos": "~/Library/Application Support/winc/plugins/kainstar.ahk-lsp/lsp/server/dist/server.js",
+            "default": "~/.config/winc/plugins/kainstar.ahk-lsp/lsp/server/dist/server.js"
+          },
+          "files": {
+            "windows": [
+              "~/AppData/Roaming/winc/plugins/kainstar.ahk-lsp*/lsp/server/dist/server.js"
+            ],
+            "macos": [
+              "~/Library/Application Support/winc/plugins/kainstar.ahk-lsp*/lsp/server/dist/server.js"
+            ],
+            "default": [
+              "~/.config/winc/plugins/kainstar.ahk-lsp*/lsp/server/dist/server.js"
+            ]
+          },
+          "browse": "file"
+        }
+      }
+    ],
+    "languages": [
+      {
+        "id": "autohotkey",
+        "name": "AutoHotkey",
+        "extensions": [
+          "ahk",
+          "ahk2"
+        ],
+        "grammar": "syntax/ahk.syntax"
+      }
+    ],
+    "languageServers": [
+      {
+        "language": "autohotkey",
+        "command": "node",
+        "args": [
+          "${setting:serverPath}",
+          "--stdio"
+        ]
+      }
+    ]
+  }
+}

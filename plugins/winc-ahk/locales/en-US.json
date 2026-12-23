@@ -1,0 +1,10 @@
+{
+  "plugin.name": "AutoHotkey",
+  "plugin.description": "Adds limn syntax highlighting for AutoHotkey v2 scripts (.ahk/.ahk2) and connects thqby's ahk2 language server (using Node.js from PATH) for hover docs, go to definition, completion, signature help, diagnostics, document symbols, folding, semantic highlighting, rename, and formatting.",
+
+  "requires.node": "Node.js is required. Install Node.js and make sure node is on PATH.",
+  "requires.server": "The ahk2 language server entry lsp/server/dist/server.js was not found. Select lsp/server/dist/server.js in the plugin's directory from the plugin settings.",
+
+  "setting.serverPath.title": "Language server path",
+  "setting.serverPath.description": "Auto uses lsp/server/dist/server.js in the default Winc plugin folder. If the plugin is installed elsewhere, pick the actual file from the list or choose Browse…."
+}

@@ -1,0 +1,22 @@
+# AutoHotkey v2 语法高亮：本地不写词法规则，整篇文档交给 limn 内置的 ahk 语法。
+#
+# 原理：规则动作 `embed <language-id>` 在运行时由 emitter.lookup 到 limn 的合并注册表
+# （limn::lang::all() + 插件语言）。Winc 锁定 limn-hl 0.10.1 且启用了 lang-scripting，
+# 该版本已包含 ahk 语法，因此这里可以 embed ahk。
+#
+# 约束：Winc 的规则至少要消耗 1 个字节，所以第一行的第一个字符由本文件着色（默认文本色），
+# 其余内容从第二个字符起交给 limn。定界符取一个脚本里不可能出现的字符串，等价于"到文件末尾"。
+language autohotkey
+name AutoHotkey
+extensions ahk ahk2
+comment line ";"
+comment block "/*" "*/"
+indent-unit "    "
+editor single-quotes
+
+mode code
+  # 行首第一个字符的着色尽量贴近 limn：注释、指令、空白各自归类
+  /^[ \t]/    skip    embed ahk delim "" "WINC_AHK_LIMN_EMBED_NEVER_MATCHES_5f3a9c"
+  /^;/        comment embed ahk delim "" "WINC_AHK_LIMN_EMBED_NEVER_MATCHES_5f3a9c"
+  /^#/        decorator embed ahk delim "" "WINC_AHK_LIMN_EMBED_NEVER_MATCHES_5f3a9c"
+  /^./        text    embed ahk delim "" "WINC_AHK_LIMN_EMBED_NEVER_MATCHES_5f3a9c"
