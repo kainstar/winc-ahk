@@ -16,7 +16,7 @@
 
 ## 安装与使用
 
-1. 在 Winc 中安装 `dist/kainstar.ahk-lsp-0.1.0.zip`
+1. 在 Winc 的「设置 › 插件 › 添加插件」中选择 Git 地址，填入本仓库的 HTTPS 地址（仓库中的插件位于 `plugins/winc-ahk/`）；也可以直接选择 `plugins/winc-ahk` 文件夹安装
 2. 启用插件并批准 `node` 进程权限
 3. 打开 `.ahk` / `.ahk2` 文件
 
@@ -36,21 +36,17 @@
 
 ## 开发与维护
 
-依赖 Node.js，脚本在插件根目录运行：
+语言服务器文件位于 `lsp/`，直接提交在仓库中。更新上游服务器时在插件目录运行（先关闭 Winc，避免 `lsp/` 被占用）：
 
 ```powershell
-# 更新语言服务器（先关闭 Winc，避免 lsp 目录被占用）
 node scripts/download-lsp.mjs
-
-# 生成发布包 dist/kainstar.ahk-lsp-0.1.0.zip
-node scripts/package.mjs
 ```
 
-- `download-lsp.mjs` 按上游 [Use in other editors](https://github.com/thqby/vscode-autohotkey2-lsp#use-in-other-editors) 的方式，经上游 `tools/install.js` 从 VS Marketplace 下载服务器并整体替换 `lsp/`，失败时保留旧版本；服务器文件不做本地修改
-- `package.mjs` 将 `plugin.json`、`README.md`、`syntax/`、`locales/` 与完整 `lsp/` 打包，并运行 `winc plugin check`；`winc plugin pack` 不会包含 `lsp/`，不用于发布。支持 `--out <file.zip>` 与 `--skip-winc-check`
-- 界面文案位于 `locales/en-US.json` 与 `locales/zh-CN.json`，`plugin.json` 中通过 `%key%` 引用
+脚本按上游 [Use in other editors](https://github.com/thqby/vscode-autohotkey2-lsp#use-in-other-editors) 的方式，经上游 `tools/install.js` 从 VS Marketplace 下载服务器并整体替换 `lsp/`，失败时保留旧版本；服务器文件不做本地修改。
+
+界面文案位于 `locales/en-US.json` 与 `locales/zh-CN.json`，`plugin.json` 中通过 `%key%` 引用。提交前可在仓库根目录运行 `winc plugin check plugins/winc-ahk` 校验清单。
 
 ## 说明
 
 - 语法高亮在任意平台均可用；语言服务的静态分析跨平台，但涉及 AHK 解释器运行的功能仅限 Windows
-- 上游语言服务器采用 LGPLv3，随包保留 `lsp/LICENSE.txt`；插件清单采用 MIT
+- 上游语言服务器采用 LGPLv3，随插件保留 `lsp/LICENSE.txt`；插件清单采用 MIT
