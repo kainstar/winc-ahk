@@ -1,3 +1,6 @@
+# 开发依赖
+node_modules/
+
 # download-lsp 的临时目录与备份
 plugins/winc-ahk/.lsp-download-*/
 plugins/winc-ahk/.lsp-backup-*/
