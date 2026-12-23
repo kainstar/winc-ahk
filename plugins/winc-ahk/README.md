@@ -1,52 +1,54 @@
-# AutoHotkey v2（Winc 插件 `kainstar.ahk-lsp`）
+# AutoHotkey v2 (Winc plugin `kainstar.ahk-lsp`)
 
-为 Winc 提供 AutoHotkey v2 的语法高亮与语言服务，支持 Windows、macOS 和 Linux。
+[中文](README.zh-CN.md)
 
-## 功能
+Provides AutoHotkey v2 syntax highlighting and language server support for Winc on Windows, macOS and Linux.
 
-- **语法高亮**：基于 limn 的 `ahk` 词法，识别 `.ahk` / `.ahk2`，语言标识为 `autohotkey`；不依赖 Node 和语言服务器
-- **语言服务**：集成 [thqby/vscode-autohotkey2-lsp](https://github.com/thqby/vscode-autohotkey2-lsp)，提供悬浮文档、转到定义、补全、签名帮助、重命名、引用查找、诊断、大纲、折叠、语义高亮与格式化
-- **界面语言**：内置英文与简体中文，跟随 Winc 界面语言
+## Features
 
-## 环境要求
+- **Syntax highlighting**: limn `ahk` grammar for `.ahk` / `.ahk2`, language id `autohotkey`; works without Node.js or the language server
+- **Language server**: integrates [thqby/vscode-autohotkey2-lsp](https://github.com/thqby/vscode-autohotkey2-lsp) for hover docs, go to definition, completion, signature help, rename, references, diagnostics, outline, folding, semantic highlighting and formatting
+- **UI language**: English and Simplified Chinese, following the Winc UI language
+
+## Requirements
 
 - Winc `>= 0.3.1030`
-- Node.js 已加入 `PATH`（`node --version` 可用）
-- 安装插件后允许其启动 `node` 的进程权限
+- Node.js available in `PATH` (`node --version` works)
+- Approve the `node` process permission after installing the plugin
 
-## 安装与使用
+## Installation and usage
 
-1. 在 Winc 的「设置 › 插件 › 添加插件」中选择 Git 地址，填入本仓库的 HTTPS 地址（仓库中的插件位于 `plugins/winc-ahk/`）；也可以直接选择 `plugins/winc-ahk` 文件夹安装
-2. 启用插件并批准 `node` 进程权限
-3. 打开 `.ahk` / `.ahk2` 文件
+1. In Winc, open **Settings › Plugins › Add plugin**, choose **Git URL**, and enter the HTTPS address of this repository (the plugin lives in `plugins/winc-ahk/`); alternatively, select the `plugins/winc-ahk` folder directly
+2. Enable the plugin and approve the `node` process permission
+3. Open an `.ahk` / `.ahk2` file
 
-插件已自带完整语言服务器，无需额外下载。
+The plugin bundles the complete language server; no extra downloads are needed.
 
-## 语言服务器路径
+## Language server path
 
-设置项“语言服务器路径”（`serverPath`）默认留空，即自动定位：
+The **Language server path** setting (`serverPath`) is empty by default, which enables automatic discovery:
 
-| 平台 | 默认位置 |
+| Platform | Default location |
 | --- | --- |
 | Windows | `%APPDATA%\winc\plugins\kainstar.ahk-lsp` |
 | macOS | `~/Library/Application Support/winc/plugins/kainstar.ahk-lsp` |
-| Linux / 其他 | `~/.config/winc/plugins/kainstar.ahk-lsp` |
+| Linux / others | `~/.config/winc/plugins/kainstar.ahk-lsp` |
 
-语言服务器入口为插件目录下的 `lsp/server/dist/server.js`。如果 Winc 将插件装到了别的目录（如 `kainstar.ahk-lsp-2`），在设置中从列表选择或通过“浏览…”指定该文件即可。缺少 `node` 或找不到 `server.js` 时，插件页会给出提示。
+The language server entry point is `lsp/server/dist/server.js` inside the plugin directory. If Winc installed the plugin elsewhere (for example `kainstar.ahk-lsp-2`), select or browse to that file in the settings. If `node` is missing or `server.js` cannot be found, the plugin page shows a notice.
 
-## 开发与维护
+## Development and maintenance
 
-语言服务器文件位于 `lsp/`，直接提交在仓库中。更新上游服务器时在插件目录运行（先关闭 Winc，避免 `lsp/` 被占用）：
+The language server files live in `lsp/` and are committed directly to the repository. To update the upstream server, run the following in the plugin directory (close Winc first so `lsp/` is not locked):
 
 ```powershell
 node scripts/download-lsp.mjs
 ```
 
-脚本按上游 [Use in other editors](https://github.com/thqby/vscode-autohotkey2-lsp#use-in-other-editors) 的方式，经上游 `tools/install.js` 从 VS Marketplace 下载服务器并整体替换 `lsp/`，失败时保留旧版本；服务器文件不做本地修改。
+The script follows the upstream [Use in other editors](https://github.com/thqby/vscode-autohotkey2-lsp#use-in-other-editors) instructions, downloads the server from the VS Marketplace through the upstream `tools/install.js`, and replaces `lsp/` atomically; the previous version is kept if it fails. Server files are not modified locally.
 
-界面文案位于 `locales/en-US.json` 与 `locales/zh-CN.json`，`plugin.json` 中通过 `%key%` 引用。提交前可在仓库根目录运行 `winc plugin check plugins/winc-ahk` 校验清单。
+UI strings live in `locales/en-US.json` and `locales/zh-CN.json` and are referenced from `plugin.json` via `%key%`. Before committing, run `winc plugin check plugins/winc-ahk` from the repository root to validate the manifest.
 
-## 说明
+## Notes
 
-- 语法高亮在任意平台均可用；语言服务的静态分析跨平台，但涉及 AHK 解释器运行的功能仅限 Windows
-- 上游语言服务器采用 LGPLv3，随插件保留 `lsp/LICENSE.txt`；插件清单采用 MIT
+- Syntax highlighting works on every platform. Static analysis in the language server is cross-platform, but features that execute the AHK interpreter are limited to Windows.
+- The upstream language server is licensed under LGPLv3 and keeps its `lsp/LICENSE.txt`; the plugin manifest is MIT licensed.
