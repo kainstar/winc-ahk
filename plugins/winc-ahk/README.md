@@ -34,6 +34,8 @@ The **Language server path** setting (`serverPath`) is empty by default, which e
 | macOS | `~/Library/Application Support/winc/plugins/kainstar.ahk-lsp` |
 | Linux / others | `~/.config/winc/plugins/kainstar.ahk-lsp` |
 
+Automatic discovery uses Winc's default config directory. On Linux, if `XDG_CONFIG_HOME` is customized, the config directory moves and automatic discovery will not find the server; select the server path manually in the plugin settings.
+
 The language server entry point is `lsp/server/dist/server.js` inside the plugin directory. If Winc installed the plugin elsewhere (for example `kainstar.ahk-lsp-2`), select or browse to that file in the settings. If `node` is missing or `server.js` cannot be found, the plugin page shows a notice.
 
 ## Development and maintenance

@@ -34,6 +34,8 @@
 | macOS | `~/Library/Application Support/winc/plugins/kainstar.ahk-lsp` |
 | Linux / 其他 | `~/.config/winc/plugins/kainstar.ahk-lsp` |
 
+自动查找基于 Winc 的默认配置目录。Linux 上如果自定义了 `XDG_CONFIG_HOME`，配置目录会随之移动，自动查找将找不到语言服务器，此时需在插件设置中手动选择服务器路径。
+
 语言服务器入口为插件目录下的 `lsp/server/dist/server.js`。如果 Winc 将插件装到了别的目录（如 `kainstar.ahk-lsp-2`），在设置中从列表选择或通过“浏览…”指定该文件即可。缺少 `node` 或找不到 `server.js` 时，插件页会给出提示。
 
 ## 开发与维护
